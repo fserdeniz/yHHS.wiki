@@ -23,3 +23,33 @@ The processing pipeline is configured for an LTE signal with the following chara
 -   **Capture Duration**: 5 ms
 
 These parameters correspond to a standard LTE numerology where `NDLRB` (Number of Downlink Resource Blocks) is 50.
+
+## Code Example: Reading the IQ File
+
+The following function from `src/lte_params.py` demonstrates how the raw, interleaved `float32` data is read from the file and converted into a NumPy array of complex numbers.
+
+```python
+import numpy as np
+
+def read_iq_file(path: str) -> np.ndarray:
+    """Read interleaved float32 IQ as complex64 array.
+
+    The provided MATLAB code loads as [I; Q] pairs. This loader mirrors that.
+    """
+    # Read the binary file as a flat array of floats
+    raw = np.fromfile(path, dtype=np.float32)
+
+    # Ensure we have an even number of samples for I/Q pairing
+    if raw.size % 2 != 0:
+        raw = raw[:-1]
+
+    # De-interleave the data
+    i = raw[0::2]  # Take all even-indexed elements for I
+    q = raw[1::2]  # Take all odd-indexed elements for Q
+
+    # Combine into a complex array
+    return i.astype(np.float32) + 1j * q.astype(np.float32)
+
+# Example of how to call the function:
+iq_data = read_iq_file("LTEIQ.raw")
+```

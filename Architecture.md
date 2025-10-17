@@ -17,24 +17,45 @@ The `yHHS` project is structured to separate the core signal processing logic fr
 └── requirements.txt    # Python dependencies
 ```
 
+## Main Analysis Flow (`analyze_lte_iq`)
+
+The high-level logic is orchestrated by the `analyze_lte_iq` function in `src/lte_params.py`. The algorithm is as follows:
+
+1.  **Detect PSS**: Search across all slots in the IQ data to find the Primary Synchronization Signal.
+    -   **Output**: `NID2`, a coarse Carrier Frequency Offset (CFO), and the slot timing.
+    -   If PSS is not found, the analysis stops.
+2.  **Detect SSS**: Using the timing information from the PSS, locate the SSS symbol.
+    -   Perform a brute-force correlation against all 168 possible SSS sequences.
+    -   **Output**: `NID1`, the radio frame timing, and the duplex mode (FDD/TDD).
+3.  **Calculate PCI**: Compute the full Physical Cell ID using the formula:
+    -   `PCI = (3 * NID1) + NID2`
+4.  **Attempt PBCH/MIB Decode**: With the PCI and timing now known, the process attempts to decode the Master Information Block.
+    -   Extract the PBCH resource elements from the grid.
+    -   Perform basic equalization (phase/amplitude correction).
+    -   Attempt to decode the MIB using the determined `NCellID`.
+    -   If this fails, fall back to a **brute-force search** over a range of possible `NCellID` values to find a valid MIB.
+5.  **Return Results**: Collate all found parameters (PCI, Duplex Mode, MIB fields, etc.) into a dictionary and return it.
+
 ## Core Modules (`src`)
 
 ### `src/lte_params.py`
 
-This module contains the initial stages of the physical layer analysis:
+This module contains the initial stages of the physical layer analysis. It is responsible for synchronization and top-level control.
 
--   **Configuration**: Defines the `LTEConfig` dataclass with parameters for a 10 MHz LTE signal (e.g., sampling rate, FFT size).
--   **Synchronization**: Implements functions to generate the Primary Synchronization Signal (PSS) and Secondary Synchronization Signal (SSS) according to 3GPP specifications.
--   **Detection**: Includes logic to detect the PSS to find the cell identity group (`NID2`) and perform a coarse timing and frequency offset (CFO) estimation.
--   **SSS Detection**: Performs a brute-force search over all possible `NID1` values to find the full Physical Cell ID (`NCellID`).
--   **Main Pipeline**: The `analyze_lte_iq` function orchestrates the high-level analysis flow.
+-   **Key Functions**:
+    -   `analyze_lte_iq()`: The main orchestrator of the analysis pipeline.
+    -   `detect_pss_across_slots()`: Finds the PSS and provides coarse sync.
+    -   `sss_detect_in_symbol()`: Finds the SSS and provides fine-grained sync.
+    -   `generate_pss_fd()`, `generate_sss_fd()`: Functions that create the reference synchronization signals based on 3GPP formulas.
+-   **Further Reading**: The signal structures and algorithms are described in more detail in the [Theoretical Background](Theoretical-Background.md).
 
 ### `src/pbch.py`
 
 This module focuses on decoding the Physical Broadcast Channel (PBCH) to extract the Master Information Block (MIB).
 
--   **Resource Element (RE) Extraction**: Locates and extracts the REs corresponding to the PBCH from the OFDM grid.
--   **Channel Equalization**: Includes placeholder logic for channel equalization. A full implementation requires Cell-Specific Reference Signal (CRS) based estimation, which is noted as a work-in-progress.
--   **Demodulation & Decoding**: Implements the QPSK demodulator, descrambler, de-rate matching, and a Viterbi decoder for the convolutional code used on the PBCH.
--   **MIB Parsing**: Once the PBCH payload is successfully decoded and the CRC check passes, this logic parses the 24-bit MIB payload to extract fields like downlink bandwidth, PHICH configuration, and the System Frame Number (SFN).
--   **Brute-Force Search**: Contains a fallback mechanism to search for the `NCellID` if the initial MIB decode fails, increasing robustness on noisy or short captures.
+-   **Key Functions**:
+    -   `extract_pbch_re()`: Locates and extracts the REs corresponding to the PBCH from the OFDM grid.
+    -   `try_decode_mib_from_pbch()`: Attempts to decode the MIB for a given `NCellID` by performing descrambling, de-rate matching, and Viterbi decoding.
+    -   `brute_force_mib_from_pbch()`: Iterates through multiple `NCellID` candidates to find a valid MIB if the initial attempt fails.
+    -   `viterbi_decode_rate13_k7_tailbiting()`: A software implementation of the Viterbi algorithm for decoding the convolutionally encoded PBCH payload.
+-   **Further Reading**: The PBCH processing chain is explained in the [Theoretical Background](Theoretical-Background.md).
