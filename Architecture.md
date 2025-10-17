@@ -59,3 +59,7 @@ This module focuses on decoding the Physical Broadcast Channel (PBCH) to extract
     -   `brute_force_mib_from_pbch()`: Iterates through multiple `NCellID` candidates to find a valid MIB if the initial attempt fails.
     -   `viterbi_decode_rate13_k7_tailbiting()`: A software implementation of the Viterbi algorithm for decoding the convolutionally encoded PBCH payload.
 -   **Further Reading**: The PBCH processing chain is explained in the [Theoretical Background](Theoretical-Background.md).
+
+---
+
+**Previous: [Data Format](Data-Format)** | **Next: [Theoretical Background](Theoretical-Background)**

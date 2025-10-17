@@ -58,3 +58,7 @@ The Jupyter Notebook (`LTE_Analiz.ipynb`) generates over 10 different plots to h
 -   **Error Vector Magnitude (EVM)**: This bar chart quantifies the difference between the received symbols and the ideal constellation points. A lower EVM percentage signifies a higher quality signal and better demodulation performance.
 
 -   **Code Bit Error Distribution**: This plot shows the bit errors in the decoded PBCH payload compared to an all-zero reference. A high number of errors indicates that the decoding process likely failed, often due to a failed CRC check.
+
+---
+
+**Previous: [Installation](Installation)** | **Next: [Data Format](Data-Format)**

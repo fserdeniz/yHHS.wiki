@@ -52,3 +52,7 @@ To run the `yHHS` project, you need to set up a Python virtual environment and i
     ```
 
 After completing these steps, your environment is ready for running the analysis.
+
+---
+
+**Previous: [Home](Home)** | **Next: [Usage](Usage)**

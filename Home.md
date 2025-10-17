@@ -20,3 +20,7 @@ Welcome to the yHHS project wiki.
 - **Robust Pipeline**: The analysis pipeline is designed to be robust for short 5 ms IQ captures, implementing 3GPP-compliant algorithms for signal processing and decoding.
 
 - **Educational Focus**: With its extensive visualizations and clear structure, the project serves as an excellent educational tool for learning about the physical layer of LTE.
+
+---
+
+**Next: [Installation](Installation)**

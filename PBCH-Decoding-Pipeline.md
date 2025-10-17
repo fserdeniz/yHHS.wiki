@@ -75,3 +75,7 @@ The goal of the PBCH pipeline is to recover the 24-bit Master Information Block 
         # CRC PASS!
     ```
 7.  **MIB Parsing**: If the CRC passes, the 24-bit payload is parsed by `parse_mib_fields` to extract the final system parameters: Downlink Bandwidth, PHICH Configuration, and System Frame Number.
+
+---
+
+**Previous: [Theoretical Background](Theoretical-Background)** | **Next: [TDD Analysis Heuristics](TDD-Analysis-Heuristics)**

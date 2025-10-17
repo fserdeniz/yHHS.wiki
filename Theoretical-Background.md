@@ -163,3 +163,7 @@ The `yHHS` project notes that full CRS-based equalization is a work-in-progress.
         return mask
     ```
 -   **Visual Representation**: The "Channel Frequency Response" plot in the notebook is an approximation of what a full CRS-based channel estimate would look like. A flatter line after equalization indicates better channel correction.
+
+---
+
+**Previous: [Architecture](Architecture)** | **Next: [PBCH Decoding Pipeline](PBCH-Decoding-Pipeline)**
