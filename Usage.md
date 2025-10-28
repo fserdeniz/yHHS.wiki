@@ -20,6 +20,28 @@ The `run_analysis.py` script is the fastest way to get the broadcast parameters 
 
 3.  The script will output the detected parameters to the console.
 
+### Example Output
+
+```
+NDLRB: 50
+DuplexMode: FDD
+CyclicPrefix: Normal
+NCellID: 455
+NID1: 151
+NID2: 2
+NSubframe: 0
+FrameOffsetSamples: 11665
+Estimated_CFO_rad_per_sample: -2.26e-05
+PSS_metric: 0.967
+SSS_metric: 0.994
+CellRefP: None
+PHICHDuration: None
+Ng: None
+NFrame: None
+```
+
+> **Note**: The PBCH/MIB path now uses the spec algorithms but still needs CRS-based equalisation before CRCs match reliably; therefore the MIB-derived fields (`CellRefP`, `PHICHDuration`, etc.) remain `None` in this build.
+
 ## 2. Interactive Notebook Analysis
 
 The `LTE_Analiz.ipynb` notebook offers a comprehensive, step-by-step walkthrough of the entire signal processing chain, complete with explanations and visualizations.

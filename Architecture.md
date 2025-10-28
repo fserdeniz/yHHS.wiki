@@ -46,19 +46,20 @@ This module contains the initial stages of the physical layer analysis. It is re
     -   `analyze_lte_iq()`: The main orchestrator of the analysis pipeline.
     -   `detect_pss_across_slots()`: Finds the PSS and provides coarse sync.
     -   `sss_detect_in_symbol()`: Finds the SSS and provides fine-grained sync.
-    -   `generate_pss_fd()`, `generate_sss_fd()`: Functions that create the reference synchronization signals based on 3GPP formulas.
+    -   `generate_pss_fd()`, `generate_sss_fd()`: Functions that create the reference synchronization signals. **Note**: The SSS generation now strictly follows the 3GPP TS 36.211 § 6.11.2 specification for higher accuracy.
 -   **Further Reading**: The signal structures and algorithms are described in more detail in the [Theoretical Background](Theoretical-Background.md).
 
 ### `src/pbch.py`
 
 This module focuses on decoding the Physical Broadcast Channel (PBCH) to extract the Master Information Block (MIB).
 
+-   **Current Status**: The module implements the 3GPP-specified Gold descrambler, sub-block interleaver, and Viterbi decoder. However, it is still **pending the implementation of CRS-based channel equalisation**. This step is critical for reliable MIB decoding on real-world captures, so MIB-derived fields are not yet guaranteed.
 -   **Key Functions**:
     -   `extract_pbch_re()`: Locates and extracts the REs corresponding to the PBCH from the OFDM grid.
     -   `try_decode_mib_from_pbch()`: Attempts to decode the MIB for a given `NCellID` by performing descrambling, de-rate matching, and Viterbi decoding.
     -   `brute_force_mib_from_pbch()`: Iterates through multiple `NCellID` candidates to find a valid MIB if the initial attempt fails.
     -   `viterbi_decode_rate13_k7_tailbiting()`: A software implementation of the Viterbi algorithm for decoding the convolutionally encoded PBCH payload.
--   **Further Reading**: The PBCH processing chain is explained in the [Theoretical Background](Theoretical-Background.md).
+-   **Further Reading**: The PBCH processing chain is explained in the [PBCH Decoding Pipeline](PBCH-Decoding-Pipeline.md).
 
 ---
 

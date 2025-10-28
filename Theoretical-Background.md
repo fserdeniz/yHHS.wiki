@@ -2,6 +2,8 @@
 
 This page covers the fundamental LTE concepts relevant to the `yHHS` project. The process of a mobile device (UE) connecting to an LTE network begins with cell search and synchronization, followed by reading broadcast system information. This project simulates these initial steps.
 
+Don't worry if you're not an expert in LTE! This guide breaks down the key steps: finding the cell (synchronization), calculating its ID (PCI), and reading its most basic information (the MIB). We'll touch on the theory and show how it relates to the project's code and the plots in the notebook.
+
 ## 1. Cell Search and Synchronization Algorithm
 
 Before a UE can communicate, it must synchronize with the network. The general algorithm is as follows:
