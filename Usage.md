@@ -13,7 +13,11 @@ The `run_analysis.py` script is the fastest way to get the broadcast parameters 
     source yHHS_env/bin/activate
     ```
 
-2.  Run the script with the path to the IQ data file. The file must be named `LTEIQ.raw` and placed in the project root.
+2.  Run the script, providing the path to the IQ data file as an argument.
+    ```bash
+    python scripts/run_analysis.py /path/to/your/LTEIQ.raw
+    ```
+    If the `LTEIQ.raw` file is in the project root, you can simply use its name:
     ```bash
     python scripts/run_analysis.py LTEIQ.raw
     ```

@@ -5,6 +5,7 @@
 
 ### User Guide
 - [Usage](Usage)
+- [Jupyter Notebooks](Jupyter-Notebooks)
 - [Interpreting Results](Usage#3-interpreting-the-notebook-visuals)
 
 ### Technical Deep Dive
