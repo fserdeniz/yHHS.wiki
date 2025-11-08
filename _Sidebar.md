@@ -11,6 +11,7 @@
 ### Technical Deep Dive
 - [Architecture](Architecture)
 - [Theoretical Background](Theoretical-Background)
+- [Inspiration from MATLAB LTE Toolbox](MATLAB-LTE-Toolbox-Inspiration)
 - [PBCH Decoding Pipeline](PBCH-Decoding-Pipeline)
 - [TDD Analysis Heuristics](TDD-Analysis-Heuristics)
 
