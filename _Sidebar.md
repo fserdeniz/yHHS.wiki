@@ -18,6 +18,9 @@
 ### Reference
 - [Glossary](Glossary)
 
+### Latest Issues
+- [13/12/25 Notebook Analysis](13_12_25)
+
 ---
 
 - [Contributing](Contributing)
