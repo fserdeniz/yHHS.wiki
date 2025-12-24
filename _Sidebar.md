@@ -19,6 +19,7 @@
 - [Glossary](Glossary)
 
 ### Latest Issues
+- [24/12/25 Latest Changes](24_12_25)
 - [13/12/25 Notebook Analysis](13_12_25)
 
 ---

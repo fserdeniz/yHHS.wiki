@@ -1,69 +1,76 @@
 # Data Format
 
-The analysis performed by the `yHHS` project relies on a specific raw In-phase and Quadrature (IQ) data file.
+The `yHHS` project can analyze IQ data from several file formats and can automatically detect the signal's bandwidth.
 
-## File Name
+## Supported File Formats
 
-The project expects the data file to be named `LTEIQ.raw` and located in the root directory of the repository.
+The analysis tools can process the following file types:
 
-**Note**: This file is excluded from Git version control via `.gitignore` to prevent committing large binary files to the repository.
+-   **`.raw` / `.iq`**: Interleaved 32-bit floating-point numbers (`float32`), structured as `[I, Q, I, Q, ...]`.
+-   **`.mat`**: MATLAB data files (v7/v7.3). The script can read a specific variable from the `.mat` file that contains the IQ data.
 
-## Format Specifications
+## Automatic Bandwidth Detection
 
--   **Data Type**: The file contains interleaved 32-bit floating-point numbers (`float32`).
--   **Interleaving**: The data is structured as `[I, Q, I, Q, ...]`, where `I` is the in-phase component and `Q` is the quadrature component.
--   **Complex Representation**: The `read_iq_file` function reads this interleaved data and converts it into a NumPy array of complex numbers (`complex64`), where each element represents an IQ sample.
+The project is no longer limited to a fixed 10 MHz bandwidth. The `analyze_lte_iq` function can automatically determine the LTE signal bandwidth from a range of standard values (1.4, 3, 5, 10, 15, 20 MHz) by analyzing PSS metrics.
 
-## Signal Parameters
+This makes the tool much more flexible, as it can adapt to different LTE signals without requiring manual configuration.
 
-The processing pipeline is configured for an LTE signal with the following characteristics:
+## Using `.mat` Files
 
--   **Signal Bandwidth**: 10 MHz
--   **Sampling Rate (Fs)**: 15.36 MHz
--   **Capture Duration**: 5 ms
+When using a `.mat` file as input, you can specify the name of the variable that contains the IQ data using the `--key` argument in the `run_analysis.py` script.
 
-These parameters correspond to a standard LTE numerology where `NDLRB` (Number of Downlink Resource Blocks) is 50.
+For example, if your `.mat` file has the IQ data stored in a variable named `iq_samples`, you would run the script like this:
 
-## How to Generate a Compatible File
+```bash
+python scripts/run_analysis.py my_data.mat --key iq_samples
+```
 
-If you want to analyze a different signal, you will need to generate your own `LTEIQ.raw` file. You can do this using most Software-Defined Radio (SDR) hardware (like a USRP, HackRF, or RTL-SDR) and a capture tool like **GNU Radio** or **SDR#**.
+### Sampling Rate Hint
 
-When saving the file, ensure you configure the following settings:
+If the `.mat` file contains a scalar variable named `fs`, `Fs`, `samp_rate`, or `sample_rate`, its value will be used as a hint for the automatic bandwidth selector, which helps to speed up the analysis.
 
-1.  **Sample Rate**: Set your SDR's sample rate to **15.36 Msps** (15,360,000 samples per second). This is critical, as all calculations in the project depend on this rate.
-2.  **File Type / Data Format**: Choose **Complex Float 32** as the output format. This is often labeled as `complex<float>` in GNU Radio or similar. This format will automatically interleave the I and Q samples as required.
-3.  **Center Frequency**: Tune your SDR to the center frequency of the 10 MHz LTE channel you wish to analyze.
+## How to Generate Compatible Files
 
-After capturing at least 5 ms of data with these settings, name the output file `LTEIQ.raw` and place it in the project root.
+You can generate compatible IQ files using most Software-Defined Radio (SDR) hardware and capture tools like GNU Radio.
 
-## Code Example: Reading the IQ File
+When saving the file, ensure you configure the following:
 
-The following function from `src/lte_params.py` demonstrates how the raw, interleaved `float32` data is read from the file and converted into a NumPy array of complex numbers.
+1.  **File Type / Data Format**: Choose **Complex Float 32** as the output format. This will automatically interleave the I and Q samples as required.
+2.  **Center Frequency**: Tune your SDR to the center frequency of the LTE channel you wish to analyze.
+
+## Code Example: Loading IQ Data
+
+The `load_iq_auto_with_meta` function in `src/lte_params.py` handles the loading of all supported file formats. Here's a simplified view of how it works:
 
 ```python
 import numpy as np
+import h5py # For .mat v7.3
+import scipy.io # For .mat v7
 
-def read_iq_file(path: str) -> np.ndarray:
-    """Read interleaved float32 IQ as complex64 array.
-
-    The provided MATLAB code loads as [I; Q] pairs. This loader mirrors that.
+def load_iq_auto_with_meta(path: str, mat_key: str = None) -> (np.ndarray, dict):
     """
-    # Read the binary file as a flat array of floats
-    raw = np.fromfile(path, dtype=np.float32)
+    Loads IQ data from .raw, .iq, or .mat files and extracts metadata.
+    """
+    path_lower = path.lower()
+    meta = {}
+    
+    if path_lower.endswith('.mat'):
+        # Logic to read .mat file using h5py or scipy.io
+        # and extract the IQ data from the specified 'mat_key'.
+        # It also looks for a sampling rate hint (fs, Fs, etc.).
+        pass # Placeholder for actual implementation
+    
+    elif path_lower.endswith('.raw') or path_lower.endswith('.iq'):
+        # Logic to read interleaved float32 data.
+        raw = np.fromfile(path, dtype=np.float32)
+        if raw.size % 2 != 0:
+            raw = raw[:-1]
+        x = raw[0::2] + 1j * raw[1::2]
+        return x, meta
+    
+    # ... more logic ...
+    return x, meta
 
-    # Ensure we have an even number of samples for I/Q pairing
-    if raw.size % 2 != 0:
-        raw = raw[:-1]
-
-    # De-interleave the data
-    i = raw[0::2]  # Take all even-indexed elements for I
-    q = raw[1::2]  # Take all odd-indexed elements for Q
-
-    # Combine into a complex array
-    return i.astype(np.float32) + 1j * q.astype(np.float32)
-
-# Example of how to call the function:
-iq_data = read_iq_file("LTEIQ.raw")
 ```
 
 ---
