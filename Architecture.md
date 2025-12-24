@@ -11,7 +11,8 @@ The `yHHS` project is structured to separate the core signal processing logic fr
 │   ├── lte_params.py   # PSS/SSS detection, CFO estimation, high-level analysis driver
 │   └── pbch.py         # PBCH extraction, equalization, decoding, and MIB parsing
 ├── scripts/
-│   └── run_analysis.py # Command-line entry point
+│   ├── run_analysis.py # Command-line entry point
+│   └── mat_to_raw.py   # Converts .mat files to .raw
 ├── notebooks/
 │   └── presentation.ipynb # Interactive analysis and visualization
 ├── docs/

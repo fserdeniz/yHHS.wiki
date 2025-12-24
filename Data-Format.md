@@ -17,13 +17,19 @@ This makes the tool much more flexible, as it can adapt to different LTE signals
 
 ## Using `.mat` Files
 
-When using a `.mat` file as input, you can specify the name of the variable that contains the IQ data using the `--key` argument in the `run_analysis.py` script.
+There are two ways to work with `.mat` files:
 
-For example, if your `.mat` file has the IQ data stored in a variable named `iq_samples`, you would run the script like this:
+1.  **Direct Analysis**: The `run_analysis.py` script can directly read IQ data from a `.mat` file. You may need to specify the name of the variable containing the IQ data using the `--key` argument.
 
-```bash
-python scripts/run_analysis.py my_data.mat --key iq_samples
-```
+    ```bash
+    python scripts/run_analysis.py my_data.mat --key iq_samples
+    ```
+
+2.  **Conversion to `.raw`**: You can convert the `.mat` file to a `.raw` file using the `mat_to_raw.py` script. This is useful if you want to use the `.raw` file with other tools or if the direct analysis is not working as expected. See the [Usage](Usage#2-converting-mat-files) page for more details.
+
+    ```bash
+    python scripts/mat_to_raw.py my_data.mat
+    ```
 
 ### Sampling Rate Hint
 

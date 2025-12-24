@@ -63,7 +63,22 @@ Ng: 1
 NFrame: 671
 ```
 
-## 2. Interactive Notebook Analysis
+## 2. Converting .mat Files
+
+The `mat_to_raw.py` script is a utility to convert MATLAB `.mat` files into the `.raw` format used by the analysis tools.
+
+**Steps**:
+
+1.  Run the script, providing the path to the `.mat` file:
+    ```bash
+    python scripts/mat_to_raw.py path/to/your/data.mat
+    ```
+
+2.  By default, the script will create a `.raw` file with the same name in the same directory. You can specify a different output file with the `-o` flag.
+
+3.  If the script cannot automatically find the IQ data in the `.mat` file, you can specify the variable name with the `--key` flag.
+
+## 3. Interactive Notebook Analysis
 
 The `presentation.ipynb` notebook offers a comprehensive, step-by-step walkthrough of the entire signal processing chain, complete with explanations and visualizations.
 
