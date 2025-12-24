@@ -81,4 +81,4 @@ def load_iq_auto_with_meta(path: str, mat_key: str = None) -> (np.ndarray, dict)
 
 ---
 
-**Previous: [Usage](Usage)** | **Next: [Architecture](Architecture)**
+**Previous: [Installation](Installation)** | **Next: [Usage](Usage)**

@@ -31,4 +31,4 @@ The `notebooks/archive` directory contains older notebooks (`LTE_Analiz.ipynb`, 
 
 ---
 
-**Next: [Architecture](Architecture)**
+**Previous: [Usage](Usage)** | **Next: [Architecture](Architecture)**

@@ -114,4 +114,4 @@ The Jupyter Notebook (`presentation.ipynb`) generates a variety of plots to help
 
 ---
 
-**Previous: [Installation](Installation)** | **Next: [Data Format](Data-Format)**
+**Previous: [Data-Format](Data-Format)** | **Next: [Jupyter Notebooks](Jupyter-Notebooks)**

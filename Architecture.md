@@ -75,4 +75,4 @@ This module focuses on the complex process of decoding the PBCH to extract the M
 
 ---
 
-**Previous: [Data Format](Data Format)** | **Next: [Theoretical Background](Theoretical-Background)**
+**Previous: [Jupyter Notebooks](Jupyter-Notebooks)** | **Next: [Algorithms and Functions](Architecture_Algorithms)**

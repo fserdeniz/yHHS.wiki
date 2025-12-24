@@ -103,4 +103,4 @@ def detect_tdd_config(x: np.ndarray, config: LTEConfig) -> Dict[str, object]:
 
 ---
 
-**Previous: [PBCH Decoding Pipeline](PBCH-Decoding-Pipeline)** | **Next: [Contributing](Contributing)**
+**Previous: [PBCH Decoding Pipeline](PBCH-Decoding-Pipeline)** | **Next: [Glossary](Glossary)**

@@ -67,3 +67,7 @@ This function orchestrates the PBCH decoding for a *single* `NCellID` candidate.
 ### `brute_force_mib_from_pbch()`
 
 If the initial MIB decoding attempt fails (often due to an incorrect `NCellID` from PSS/SSS), this function provides a robust fallback. It iterates through a list of possible `NCellID` values, running the full PBCH decoding pipeline for each one until a valid MIB with a correct CRC (Cyclic Redundancy Check) is found.
+
+---
+
+**Previous: [Architecture](Architecture)** | **Next: [Theoretical Background](Theoretical-Background)**

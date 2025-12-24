@@ -111,3 +111,7 @@ This page provides detailed definitions for the common acronyms and technical te
 - **Viterbi Algorithm**
   - **Definition**: A dynamic programming algorithm for finding the most likely sequence of hidden states—the path—that results in a sequence of observed events.
   - **In `yHHS`**: It is used to decode the convolutionally encoded MIB. The `yHHS` implementation is specifically for a "tail-biting" code, where the encoder's start and end states are the same, requiring a more complex decoding process than a standard zero-terminated code.
+
+---
+
+**Previous: [TDD Analysis Heuristics](TDD-Analysis-Heuristics)** | **Next: [Contributing](Contributing)**

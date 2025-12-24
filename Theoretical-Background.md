@@ -96,4 +96,4 @@ The `yHHS` project implements CRS-based equalization in the `pbch_equalize_with_
 
 ---
 
-**Previous: [Architecture](Architecture)** | **Next: [PBCH Decoding Pipeline](PBCH-Decoding-Pipeline)**
+**Previous: [Algorithms and Functions](Architecture_Algorithms)** | **Next: [Inspiration from MATLAB LTE Toolbox](MATLAB-LTE-Toolbox-Inspiration)**

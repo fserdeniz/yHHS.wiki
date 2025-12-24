@@ -27,3 +27,7 @@ Our goal is not to create a line-for-line port of the MATLAB toolbox, but to ado
 -   **Modularity**: The project is organized into distinct Python modules to promote code organization, reusability, and maintainability in a way that is natural for Python developers.
 
 In essence, we use the MATLAB LTE Toolbox as a "Rosetta Stone"—a guide for translating 3GPP specifications into a practical, validated, and open-source Python implementation.
+
+---
+
+**Previous: [Theoretical Background](Theoretical-Background)** | **Next: [PBCH Decoding Pipeline](PBCH-Decoding-Pipeline)**

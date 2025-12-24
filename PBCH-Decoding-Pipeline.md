@@ -32,4 +32,4 @@ If the initial MIB decoding attempt fails (e.g., due to an incorrect `NCellID`),
 
 ---
 
-**Previous: [Theoretical Background](Theoretical-Background)** | **Next: [TDD Analysis Heuristics](TDD-Analysis-Heuristics)**
+**Previous: [Inspiration from MATLAB LTE Toolbox](MATLAB-LTE-Toolbox-Inspiration)** | **Next: [TDD Analysis Heuristics](TDD-Analysis-Heuristics)**

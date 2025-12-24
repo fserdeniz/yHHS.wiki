@@ -33,4 +33,4 @@ Contributions to the `yHHS` project are welcome. Whether you are fixing a bug, i
 
 ---
 
-**Previous: [TDD Analysis Heuristics](TDD-Analysis-Heuristics)**
+**Previous: [Glossary](Glossary)**
