@@ -10,6 +10,7 @@
 
 ### Technical Deep Dive
 - [Architecture](Architecture)
+- [Algorithms and Functions](Architecture_Algorithms)
 - [Theoretical Background](Theoretical-Background)
 - [Inspiration from MATLAB LTE Toolbox](MATLAB-LTE-Toolbox-Inspiration)
 - [PBCH Decoding Pipeline](PBCH-Decoding-Pipeline)
